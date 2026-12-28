@@ -20,7 +20,8 @@ license: mit
 - `adapter_config.json`、`adapter_model.safetensors`：LoRA Adapter 权重（约 8.3 MB，可直接 `git clone` 下载，无需 Git LFS）
 - `tokenizer.json`、`tokenizer_config.json`、`special_tokens_map.json`、`chat_template.jinja`：Tokenizer 配置
 - `train_summary.json`：真实训练摘要（Tesla T4，`fp16`，2000 train / 250 val，3 epochs，375 steps，`train_loss=0.03340`，最终 `eval_loss=0.002596`，耗时约 8.32h）
-- `data/`：训练 / 验证 / 测试数据（2000 / 250 / 400，实体级零交集切分）、生成脚本 `build_dataset.py` 与真实评测报告 `eval_results.json`（400 条全量结果）
+- `data/`：训练 / 验证 / 测试数据（2000 / 250 / 400，实体级零交集切分）与生成脚本 `build_dataset.py`
+- `results/eval_results.json`：真实评测报告（400 条全量 base + LoRA 逐样本预测与指标）
 
 ## 真实评测结果 / Evaluation (400 test samples, Kaggle Tesla T4)
 
